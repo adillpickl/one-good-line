@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One Good Line</title>
+<meta name="claude:search" content="A bite-sized drawing tutor with a daily streak, in the style of a language-learning app. You follow a winding lesson path, draw strokes with a stylus or finger, and get each stroke scored for aim, shape and flow. It starts with line fundamentals and leads toward flat vector art. Bright pink and plum flat-illustration look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd0da" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1436" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="One Good Line">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <claude-header class="top">
+    <b class="name">One Good Line</b>
+    <span class="chip" id="xp"></span>
+    <button class="chip" id="openGallery">Gallery</button>
+  </claude-header>
+  <section class="hero">
+    <div class="say">
+      <h1 id="heroTitle">Draw one good line today</h1>
+      <p id="heroText"></p>
+      <button class="go" id="next"></button>
+      <button class="ghost" id="warm" hidden>Warm up a weak spot</button>
+    </div>
+    <svg class="art" viewBox="0 0 520 380" role="img" aria-label="A large pencil drawing a looping line over a hill">
+      <circle cx="372" cy="120" r="92" fill="#ffb21a"/>
+      <path d="M0 380C70 220 200 215 300 280S450 250 520 210C700 120 900 260 1400 200V380Z" fill="#1f5eff"/>
+      <path d="M0 380C110 290 250 335 350 320S470 300 520 290C800 250 1000 340 1400 290V380Z" fill="#173fb8"/>
+      <path class="ink" d="M22 366C80 330 120 210 200 232S250 330 190 320 170 200 292 196" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+      <g transform="translate(292 196) rotate(-42)">
+        <path d="M0 0L52 -27V27Z" fill="#ffe0b8"/><path d="M0 0L20 -10V10Z" fill="#2a1440"/>
+        <path d="M52 -27H210V-9H52Z" fill="#ff7a5f"/><path d="M52 -9H210V9H52Z" fill="#ff4b2e"/><path d="M52 9H210V27H52Z" fill="#c92f1c"/>
+        <path d="M210 -27H234V27H210Z" fill="#dfe3f5"/><path d="M234 -27H252Q268 -27 268 0T252 27H234Z" fill="#2a1440"/>
+      </g>
+    </svg>
+  </section>
+  <section class="week" aria-label="Your week">
+    <div><b id="streakN">0</b><span id="streakT">day streak</span></div>
+    <ol id="days"></ol>
+    <p id="freeze"></p>
+  </section>
+  <section class="unit">
+    <header><h2>Unit 1: Confident lines</h2><p>Every flat illustration is built from clean edges. Learn to make them in one stroke.</p></header>
+    <div id="path"></div>
+  </section>
+  <section class="stats">
+    <div><h2>Your hand</h2><div id="skills"></div></div>
+    <div><h2>Badges</h2><ul id="badges"></ul></div>
+  </section>
+  <section class="later"><h2>The rest of the path</h2><p>These units are planned but not built yet.</p><div id="units"></div></section>
+  <footer><p id="sync">Saved on this device</p><div id="backup" hidden><button id="save">Back up</button><label class="file">Restore<input type="file" id="load" accept=".json,application/json"></label><span id="backMsg" aria-live="polite"></span></div></footer>
+</main>
+<div id="lesson" class="over" hidden></div>
+<div id="gallery" class="over" hidden></div>
+<script src="scoring.js"></script>
+<script src="lessons.js"></script>
+<script src="store.js"></script>
+<script src="pad.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
